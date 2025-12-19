@@ -1,3 +1,4 @@
+cat > README.md << 'EOF'
 # Sistema de Calificación de Reseñas de Libros
 
 Sistema desarrollado con **Test-Driven Development (TDD)** usando Ruby y RSpec.
@@ -67,3 +68,22 @@ book_reviews_system/
 - ✅ 0 fallas
 - ✅ 100% de cobertura
 
+EOF
+
+# Agregar y guardar el README
+git add README.md
+git commit -m "Agregar README con documentación"
+git push
+```
+
+---
+
+## Resumen Visual del Proceso
+```
+📁 Tu código local
+    ↓ (git add)
+🗂️  Staging Area (archivos preparados)
+    ↓ (git commit)
+📦 Repositorio Local (.git)
+    ↓ (git push)
+☁️  GitHub (respaldo en la nube)
