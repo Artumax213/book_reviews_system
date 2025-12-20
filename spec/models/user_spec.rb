@@ -12,5 +12,33 @@ RSpec.describe User do
       user = User.new('Juan')
       expect(user.banned?).to be false
     end
+
+    it 'puede crear un usuario baneado explícitamente' do
+      user = User.new('Pedro', banned: true)
+      expect(user.banned?).to be true
+    end
+
+    it 'acepta nombres largos' do
+      long_name = 'a' * 100
+      user = User.new(long_name)
+      expect(user.name).to eq(long_name)
+    end
+
+    it 'acepta nombres con espacios' do
+      user = User.new('Juan Carlos')
+      expect(user.name).to eq('Juan Carlos')
+    end
+  end
+
+  describe '#banned?' do
+    it 'retorna false para usuario normal' do
+      user = User.new('Juan')
+      expect(user.banned?).to eq(false)
+    end
+
+    it 'retorna true para usuario baneado' do
+      user = User.new('Pedro', banned: true)
+      expect(user.banned?).to eq(true)
+    end
   end
 end

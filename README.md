@@ -87,3 +87,23 @@ git push
 📦 Repositorio Local (.git)
     ↓ (git push)
 ☁️  GitHub (respaldo en la nube)
+
+Mejoras aplicadas a la clase review.rb con excepciones:
+
+✅ Constantes: VALID_RATINGS y MAX_CONTENT_LENGTH son más fáciles de cambiar
+✅ Métodos privados: validate_rating! y validate_content! separan responsabilidades
+✅ Validación de tipo: Verifica que rating sea un entero
+✅ Método from_banned_user?: Para que Book pueda filtrar reseñas
+
+
+📝 Pruebas Completas para Review
+
+<!-- Finished in 0.01744 seconds (files took 0.10484 seconds to load)
+17 examples, 0 failures -->
+
+ Adición de algunas pruebas más para user_spec.rb
+ usuario baneado, no baneado, nombres largos y con espacios:
+
+<!-- Finished in 0.00531 seconds (files took 0.1025 seconds to load)
+7 examples, 0 failures -->
+
