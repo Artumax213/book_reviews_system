@@ -1,0 +1,209 @@
+[1mdiff --git a/README.md b/README.md[m
+[1mindex 91d1b6d..1bc6156 100644[m
+[1m--- a/README.md[m
+[1m+++ b/README.md[m
+[36m@@ -1,22 +1,168 @@[m
+[31m-cat > README.md << 'EOF'[m
+[31m-# Sistema de Calificación de Reseñas de Libros[m
+[32m+[m[32m# 📚 Sistema de Calificación de Reseñas de Libros[m
+ [m
+[31m-Sistema desarrollado con **Test-Driven Development (TDD)** usando Ruby y RSpec.[m
+[32m+[m[32m**Proyecto:** Test-Driven Development (TDD) con Ruby y RSpec[m
+[32m+[m[32m**Autor:** Arturo Paredes[m
+[32m+[m[32m**Fecha de entrega:** 22/12/2025[m
+[32m+[m[32m**Estado:** ✅ Completado[m
+ [m
+[31m-## Características[m
+[32m+[m[32m---[m
+[32m+[m
+[32m+[m[32m## 🎯 Resumen Ejecutivo[m
+[32m+[m
+[32m+[m[32mSistema de calificación de reseñas de libros desarrollado siguiendo **metodología TDD estricta**, con 39 pruebas automatizadas, 100% de cobertura de código y aplicando mejores prácticas de Ruby.[m
+[32m+[m
+[32m+[m[32m### Resultados[m
+[32m+[m
+[32m+[m[32m```[m
+[32m+[m[32m✅ 39 pruebas pasando (0 fallos)[m
+[32m+[m[32m✅ 100% cobertura de código (69/69 líneas)[m
+[32m+[m[32m✅ 3 clases implementadas (User, Review, Book)[m
+[32m+[m[32m✅ Refactorización aplicada[m
+[32m+[m[32m✅ Performance optimizada (O(2n) → O(n))[m
+[32m+[m[32m```[m
+[32m+[m
+[32m+[m[32m---[m
+[32m+[m
+[32m+[m[32m## ✨ Características Implementadas[m
+[32m+[m
+[32m+[m[32m### Requisitos Funcionales[m
+[32m+[m
+[32m+[m[32m- [x] **Calificación de 1 a 5 estrellas** con validación estricta[m
+[32m+[m[32m- [x] **Contenido en texto** limitado a 1000 caracteres[m
+[32m+[m[32m- [x] **Cálculo automático de promedio** redondeado a una décima[m
+[32m+[m[32m- [x] **Detección de reseñas insuficientes** (mínimo 3 reseñas válidas)[m
+[32m+[m[32m- [x] **Filtrado de usuarios baneados** que no cuentan para el promedio[m
+[32m+[m[32m- [x] **Validaciones robustas** con excepciones descriptivas[m
+[32m+[m
+[32m+[m[32m### Requisitos Técnicos[m
+[32m+[m
+[32m+[m[32m- [x] **TDD aplicado correctamente** (Red → Green → Refactor)[m
+[32m+[m[32m- [x] **RSpec para pruebas** con organización clara[m
+[32m+[m[32m- [x] **Código mínimo necesario** sin sobre-ingeniería[m
+[32m+[m[32m- [x] **Refactorización completada** eliminando code smells[m
+[32m+[m[32m- [x] **Mejores prácticas Ruby** aplicadas consistentemente[m
+[32m+[m[32m- [x] **SimpleCov** para medición de cobertura[m
+[32m+[m
+[32m+[m[32m---[m
+ [m
+[31m-- ⭐ Calificaciones de 1 a 5 estrellas[m
+[31m-- 📝 Reseñas con contenido de texto (máx 1000 caracteres)[m
+[31m-- 📊 Cálculo automático de promedio (redondeado a una décima)[m
+[31m-- 🚫 Filtrado de reseñas de usuarios baneados[m
+[31m-- ✅ Validación de reseñas insuficientes (mínimo 3)[m
+[32m+[m[32m## 🚀 Inicio Rápido[m
+[32m+[m
+[32m+[m[32m### Requisitos Previos[m
+[32m+[m
+[32m+[m[32m- Ruby 3.2.2 o superior[m
+[32m+[m[32m- Bundler instalado[m
+[32m+[m
+[32m+[m[32m### Instalación[m
+ [m
+[31m-## Instalación[m
+ ```bash[m
+[32m+[m[32m# Clonar el repositorio[m
+[32m+[m[32mgit clone https://github.com/Artumax213/book_reviews_system.git[m
+[32m+[m[32mcd book_reviews_system[m
+[32m+[m
+[32m+[m[32m# Instalar dependencias[m
+ bundle install[m
+[32m+[m
+[32m+[m[32m# Ejecutar pruebas[m
+[32m+[m[32mrspec[m
+[32m+[m
+[32m+[m[32m# Salida esperada:[m
+[32m+[m[32m# Finished in 0.02 seconds[m
+[32m+[m[32m# 39 examples, 0 failures ✅[m
+[32m+[m[32m# Line Coverage: 100.0% (69 / 69) ✅[m
+ ```[m
+ [m
+[31m-## Ejecutar Pruebas[m
+[32m+[m[32m---[m
+[32m+[m
+[32m+[m[32m## 📖 Uso del Sistema[m
+[32m+[m
+[32m+[m[32m### Ejemplo Básico[m
+[32m+[m
+[32m+[m[32m```ruby[m
+[32m+[m[32mrequire_relative 'lib/user'[m
+[32m+[m[32mrequire_relative 'lib/review'[m
+[32m+[m[32mrequire_relative 'lib/book'[m
+[32m+[m
+[32m+[m[32m# Crear usuarios[m
+[32m+[m[32mjuan = User.new('Juan García')[m
+[32m+[m[32mmaria = User.new('María López')[m
+[32m+[m[32mcarlos = User.new('Carlos Ruiz')[m
+[32m+[m
+[32m+[m[32m# Crear libro[m
+[32m+[m[32mlibro = Book.new('Cien años de soledad')[m
+[32m+[m
+[32m+[m[32m# Agregar reseñas[m
+[32m+[m[32mlibro.add_review(Review.new(rating: 5, content: 'Obra maestra', user: juan))[m
+[32m+[m[32mlibro.add_review(Review.new(rating: 4, content: 'Muy bueno', user: maria))[m
+[32m+[m[32mlibro.add_review(Review.new(rating: 5, content: 'Excelente', user: carlos))[m
+[32m+[m
+[32m+[m[32m# Ver resultados[m
+[32m+[m[32mputs libro.rating_display      # => "4.7"[m
+[32m+[m[32mputs libro.average_rating      # => 4.7[m
+[32m+[m[32mputs libro.valid_reviews_count # => 3[m
+[32m+[m[32m```[m
+[32m+[m
+[32m+[m[32m### Usuarios Baneados[m
+[32m+[m
+[32m+[m[32m```ruby[m
+[32m+[m[32mpedro = User.new('Pedro', banned: true)[m
+[32m+[m[32mlibro.add_review(Review.new(rating: 1, user: pedro))[m
+[32m+[m
+[32m+[m[32m# La reseña de Pedro NO cuenta para el promedio[m
+[32m+[m[32mputs libro.rating_display # => "4.7" (sin cambios)[m
+[32m+[m[32m```[m
+[32m+[m
+[32m+[m[32m### Reseñas Insuficientes[m
+[32m+[m
+[32m+[m[32m```ruby[m
+[32m+[m[32mlibro_nuevo = Book.new('Libro Nuevo')[m
+[32m+[m[32mlibro_nuevo.add_review(Review.new(rating: 5, user: juan))[m
+[32m+[m[32mlibro_nuevo.add_review(Review.new(rating: 4, user: maria))[m
+[32m+[m
+[32m+[m[32m# Con menos de 3 reseñas válidas[m
+[32m+[m[32mputs libro_nuevo.rating_display # => "Reseñas Insuficientes"[m
+[32m+[m[32m```[m
+[32m+[m
+[32m+[m[32m### Validaciones[m
+[32m+[m
+[32m+[m[32m```ruby[m
+[32m+[m[32m# Rating inválido[m
+[32m+[m[32mReview.new(rating: 0, user: juan)[m
+[32m+[m[32m# => ArgumentError: Rating debe estar entre 1 y 5[m
+[32m+[m
+[32m+[m[32m# Contenido muy largo[m
+[32m+[m[32mReview.new(rating: 5, content: 'a' * 1001, user: juan)[m
+[32m+[m[32m# => ArgumentError: El contenido no puede exceder 1000 caracteres[m
+[32m+[m[32m```[m
+[32m+[m
+[32m+[m[32m---[m
+[32m+[m
+[32m+[m[32m## 🏗️ Arquitectura del Sistema[m
+[32m+[m
+[32m+[m[32m```[m
+[32m+[m[32mbook_reviews_system/[m
+[32m+[m[32m│[m
+[32m+[m[32m├── lib/                          # 💎 Código fuente[m
+[32m+[m[32m│   ├── user.rb                   # Usuario con estado de baneo[m
+[32m+[m[32m│   ├── review.rb                 # Reseña con validaciones[m
+[32m+[m[32m│   └── book.rb                   # Libro con lógica de promedio[m
+[32m+[m[32m│[m
+[32m+[m[32m├── spec/                         # 🧪 Suite de pruebas[m
+[32m+[m[32m│   ├── spec_helper.rb           # Configuración RSpec + SimpleCov[m
+[32m+[m[32m│   └── models/[m
+[32m+[m[32m│       ├── user_spec.rb         # 7 pruebas[m
+[32m+[m[32m│       ├── review_spec.rb       # 17 pruebas[m
+[32m+[m[32m│       └── book_spec.rb         # 15 pruebas[m
+[32m+[m[32m│[m
+[32m+[m[32m├── Gemfile                       # 📦 Dependencias[m
+[32m+[m[32m└── README.md                     # 📖 Este archivo[m
+[32m+[m[32m```[m
+[32m+[m
+[32m+[m[32m---[m
+[32m+[m
+[32m+[m[32m## 🧪 Suite de Pruebas[m
+[32m+[m
+[32m+[m[32m### Ejecutar Pruebas[m
+[32m+[m
+ ```bash[m
+ # Todas las pruebas[m
+ rspec[m
+[36m@@ -26,89 +172,199 @@[m [mrspec --format documentation[m
+ [m
+ # Prueba específica[m
+ rspec spec/models/book_spec.rb[m
+[32m+[m
+[32m+[m[32m# Una prueba por línea[m
+[32m+[m[32mrspec spec/models/book_spec.rb:31[m
+ ```[m
+ [m
+[31m-## Uso[m
+[31m-```ruby[m
+[31m-# Crear usuarios[m
+[31m-juan = User.new('Juan')[m
+[31m-maria = User.new('María')[m
+[32m+[m[32m### Cobertura de Código[m
+ [m
+[31m-# Crear libro[m
+[31m-libro = Book.new('Cien años de soledad')[m
+[32m+[m[32m```bash[m
+[32m+[m[32m# Las pruebas generan reporte automático[m
+[32m+[m[32mrspec[m
+ [m
+[31m-# Agregar reseñas[m
+[31m-libro.add_review(Review.new(rating: 5, content: 'Excelente', user: juan))[m
+[31m-lib
