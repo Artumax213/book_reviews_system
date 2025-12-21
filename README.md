@@ -107,3 +107,8 @@ Mejoras aplicadas a la clase review.rb con excepciones:
 <!-- Finished in 0.00531 seconds (files took 0.1025 seconds to load)
 7 examples, 0 failures -->
 
+creación book_rspec.rb y de la clase book
+
+
+<!-- Finished in 0.01666 seconds (files took 0.10228 seconds to load)
+15 examples, 0 failures -->
