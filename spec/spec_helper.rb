@@ -1,3 +1,11 @@
+# spec/spec_helper.rb
+
+# SimpleCov debe ir ANTES de require de tus archivos
+require 'simplecov'
+SimpleCov.start do
+  add_filter '/spec/'  # No medir cobertura de las pruebas mismas
+end
+
 require_relative '../lib/book'
 require_relative '../lib/review'
 require_relative '../lib/user'
